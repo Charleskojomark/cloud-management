@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LibraryCloud - Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Mobile Header with Hamburger -->
+    <div class="mobile-header">
+        <div class="mobile-logo">
+            <div class="logo-icon">LC</div>
+            <span class="logo-title">LibraryCloud</span>
+        </div>
+        <button class="hamburger-menu" id="hamburger-menu" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+
+    <!-- Mobile Overlay -->
+    <div class="mobile-overlay" id="mobile-overlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <div class="logo-icon">LC</div>
+            <div class="logo-text">
+                <div class="logo-title">LibraryCloud</div>
+                <div class="logo-subtitle">Management System</div>
+            </div>
+        </div>
+        
+        <nav class="navigation">
+            <div class="nav-label">Navigation</div>
+            <a href="#" class="nav-item active" data-page="dashboard">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-page="catalog">
+                <span class="nav-icon">📚</span>
+                <span class="nav-text">Catalog</span>
+            </a>
+            <a href="#" class="nav-item" data-page="digital-resources">
+                <span class="nav-icon">💾</span>
+                <span class="nav-text">Digital Resources</span>
+            </a>
+            <a href="#" class="nav-item" data-page="user-management">
+                <span class="nav-icon">👥</span>
+                <span class="nav-text">User Management</span>
+            </a>
+            <a href="#" class="nav-item" data-page="settings">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">Settings</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Dashboard Page -->
+        <div id="dashboard-page" class="page active">
+            <div class="page-header">
+                <div class="page-icon">📋</div>
+                <div>
+                    <h1 class="page-title">Dashboard</h1>
+                    <p class="page-subtitle">Welcome back! Here's your library overview.</p>
+                </div>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="stats-grid">
+                <div class="stat-card stat-card-blue">
+                    <div class="stat-content">
+                        <div class="stat-label">Total Books</div>
+                        <div class="stat-value" id="total-books">0</div>
+                        <div class="stat-change">↑ 15% from last month</div>
+                    </div>
+                    <div class="stat-icon">📖</div>
+                </div>
+
+                <div class="stat-card stat-card-green">
+                    <div class="stat-content">
+                        <div class="stat-label">Available Books</div>
+                        <div class="stat-value" id="available-books">0</div>
+                    </div>
+                    <div class="stat-icon">📈</div>
+                </div>
+
+                <div class="stat-card stat-card-orange">
+                    <div class="stat-content">
+                        <div class="stat-label">Books Borrowed</div>
+                        <div class="stat-value" id="borrowed-books">0</div>
+                    </div>
+                    <div class="stat-icon">🕐</div>
+                </div>
+
+                <div class="stat-card stat-card-purple">
+                    <div class="stat-content">
+                        <div class="stat-label">Active Patrons</div>
+                        <div class="stat-value" id="active-patrons">0</div>
+                    </div>
+                    <div class="stat-icon">👥</div>
+                </div>
+            </div>
+
+            <!-- Dashboard Content Grid -->
+            <div class="dashboard-grid">
+                <!-- Recent Activity -->
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Recent Activity</h2>
+                        <span class="section-icon">🕐</span>
+                    </div>
+                    <div class="activity-list" id="recent-activity">
+                        <!-- Activity items will be inserted here -->
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Quick Stats</h2>
+                        <span class="section-icon">📊</span>
+                    </div>
+                    <div class="quick-stats">
+                        <div class="quick-stat-item">
+                            <div class="quick-stat-label">Digital Resources</div>
+                            <div class="quick-stat-value" id="digital-resources-count">0</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 85%; background: #00d4aa;"></div>
+                            </div>
+                        </div>
+                        <div class="quick-stat-item">
+                            <div class="quick-stat-label">Circulation Rate</div>
+                            <div class="quick-stat-value">82%</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 82%; background: #10b981;"></div>
+                            </div>
+                        </div>
+                        <div class="quick-stat-item">
+                            <div class="quick-stat-label">Member Activity</div>
+                            <div class="quick-stat-value">91%</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 91%; background: #3b82f6;"></div>
+                            </div>
+                        </div>
+                        <div class="alert-box">
+                            <span class="alert-icon">⚠️</span>
+                            <div>
+                                <div class="alert-title"><span id="overdue-count">0</span> Books Overdue</div>
+                                <div class="alert-text">Follow up with patrons today</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Catalog Page -->
+        <div id="catalog-page" class="page">
+            <div class="page-header">
+                <div class="page-icon">📚</div>
+                <div>
+                    <h1 class="page-title">Library Catalog</h1>
+                    <p class="page-subtitle">Browse and manage your book collection</p>
+                </div>
+            </div>
+
+            <div class="catalog-controls">
+                <div class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="catalog-search" placeholder="Search by title, author, or ISBN...">
+                </div>
+                <button class="btn btn-primary" id="add-book-btn">+ Add New Book</button>
+            </div>
+
+            <div class="catalog-grid" id="catalog-grid">
+                <!-- Book cards will be inserted here -->
+            </div>
+        </div>
+
+        <!-- Digital Resources Page -->
+        <div id="digital-resources-page" class="page">
+            <div class="page-header">
+                <div class="page-icon">💾</div>
+                <div>
+                    <h1 class="page-title">Digital Resources</h1>
+                    <p class="page-subtitle">Access e-books, research papers, and online courses</p>
+                </div>
+            </div>
+
+            <div class="resources-grid">
+                <div class="resource-card resource-card-blue">
+                    <div class="resource-icon">💻</div>
+                    <div class="resource-content">
+                        <h3 class="resource-title">E-Books</h3>
+                        <div class="resource-count" id="ebooks-count">0</div>
+                        <button class="resource-btn">Browse Collection</button>
+                    </div>
+                </div>
+
+                <div class="resource-card resource-card-cyan">
+                    <div class="resource-icon">📄</div>
+                    <div class="resource-content">
+                        <h3 class="resource-title">Research Papers</h3>
+                        <div class="resource-count" id="papers-count">0</div>
+                        <button class="resource-btn">Browse Collection</button>
+                    </div>
+                </div>
+
+                <div class="resource-card resource-card-green">
+                    <div class="resource-icon">🎥</div>
+                    <div class="resource-content">
+                        <h3 class="resource-title">Online Courses</h3>
+                        <div class="resource-count" id="courses-count">0</div>
+                        <button class="resource-btn">Browse Collection</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="popular-downloads">
+                <div class="section-header">
+                    <h2 class="section-title">📚 E-Books</h2>
+                    <span class="trending-badge">⭐ Trending</span>
+                </div>
+                <div class="downloads-list" id="ebooks-list">
+                    <!-- E-books will be inserted here -->
+                </div>
+
+                <div class="section-header">
+                    <h2 class="section-title">📄 Research Papers</h2>
+                </div>
+                <div class="downloads-list" id="papers-list">
+                    <!-- Research papers will be inserted here -->
+                </div>
+
+                <div class="section-header">
+                    <h2 class="section-title">🎥 Online Courses</h2>
+                </div>
+                <div class="downloads-list" id="courses-list">
+                    <!-- Online courses will be inserted here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- User Management Page -->
+        <div id="user-management-page" class="page">
+            <div class="page-header">
+                <div class="page-icon">👥</div>
+                <div>
+                    <h1 class="page-title">User Management</h1>
+                    <p class="page-subtitle">Manage library patrons and staff</p>
+                </div>
+            </div>
+
+            <!-- User Statistics -->
+            <div class="stats-grid">
+                <div class="stat-card stat-card-blue">
+                    <div class="stat-content">
+                        <div class="stat-label">Total Users</div>
+                        <div class="stat-value" id="total-users">0</div>
+                    </div>
+                    <div class="stat-icon">👤</div>
+                </div>
+
+                <div class="stat-card stat-card-green">
+                    <div class="stat-content">
+                        <div class="stat-label">Active Users</div>
+                        <div class="stat-value" id="active-users">0</div>
+                    </div>
+                    <div class="stat-icon">✅</div>
+                </div>
+
+                <div class="stat-card stat-card-orange">
+                    <div class="stat-content">
+                        <div class="stat-label">Admins</div>
+                        <div class="stat-value" id="admin-count">0</div>
+                    </div>
+                    <div class="stat-icon">🔑</div>
+                </div>
+
+                <div class="stat-card stat-card-purple">
+                    <div class="stat-content">
+                        <div class="stat-label">Librarians</div>
+                        <div class="stat-value" id="librarian-count">0</div>
+                    </div>
+                    <div class="stat-icon">📚</div>
+                </div>
+
+                <div class="stat-card stat-card-green">
+                    <div class="stat-content">
+                        <div class="stat-label">Patrons</div>
+                        <div class="stat-value" id="patron-count">0</div>
+                    </div>
+                    <div class="stat-icon">👥</div>
+                </div>
+            </div>
+
+            <div class="catalog-controls">
+                <h2 class="section-title">All Users</h2>
+                <button class="btn btn-primary" id="add-user-btn">+ Add New User</button>
+            </div>
+
+            <div class="users-list" id="users-list">
+                <!-- User cards will be inserted here -->
+            </div>
+        </div>
+
+        <!-- Settings Page -->
+        <div id="settings-page" class="page">
+            <div class="page-header">
+                <div class="page-icon">⚙️</div>
+                <div>
+                    <h1 class="page-title">Settings</h1>
+                    <p class="page-subtitle">Configure your library system</p>
+                </div>
+            </div>
+
+            <div class="settings-container">
+                <form id="settings-form">
+                    <div class="settings-section">
+                        <h3 class="settings-section-title">General Settings</h3>
+                        
+                        <div class="form-group">
+                            <label for="library-name">Library Name</label>
+                            <input type="text" id="library-name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="borrowing-period">Borrowing Period (days)</label>
+                            <input type="number" id="borrowing-period" min="1" max="90" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="max-books">Max Books Per Patron</label>
+                            <input type="number" id="max-books" min="1" max="20" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="late-fees">Late Fees Per Day ($)</label>
+                            <input type="number" id="late-fees" min="0" step="0.01" required>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3 class="settings-section-title">Notifications</h3>
+                        
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="email-notifications">
+                                <span>Enable Email Notifications</span>
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="auto-renew">
+                                <span>Enable Auto-Renew</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3 class="settings-section-title">Appearance</h3>
+                        
+                        <div class="form-group">
+                            <label for="theme">Theme</label>
+                            <select id="theme">
+                                <option value="light">Light</option>
+                                <option value="dark">Dark</option>
+                                <option value="auto">Auto</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3 class="settings-section-title">Account</h3>
+                        <div class="form-group">
+                            <label>Current User: <span id="user-display">Loading...</span></label>
+                        </div>
+                        <button type="button" class="btn btn-secondary" id="logout-btn">Logout</button>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Save Settings</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Book Modal -->
+    <div id="add-book-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Book</h2>
+                <button class="modal-close" id="close-modal">&times;</button>
+            </div>
+            <form id="add-book-form">
+                <div class="form-group">
+                    <label for="book-title">Title</label>
+                    <input type="text" id="book-title" required>
+                </div>
+                <div class="form-group">
+                    <label for="book-author">Author</label>
+                    <input type="text" id="book-author" required>
+                </div>
+                <div class="form-group">
+                    <label for="book-isbn">ISBN</label>
+                    <input type="text" id="book-isbn" required>
+                </div>
+                <div class="form-group">
+                    <label for="book-category">Category</label>
+                    <select id="book-category" required>
+                        <option value="">Select a category</option>
+                        <option value="Classic Literature">Classic Literature</option>
+                        <option value="Dystopian Fiction">Dystopian Fiction</option>
+                        <option value="Romance">Romance</option>
+                        <option value="Coming of Age">Coming of Age</option>
+                        <option value="Science Fiction">Science Fiction</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="book-total">Total Copies</label>
+                    <input type="number" id="book-total" min="1" value="5" required>
+                </div>
+                <div class="form-group">
+                    <label for="book-available">Available Copies</label>
+                    <input type="number" id="book-available" min="0" value="5" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Book</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add User Modal -->
+    <div id="add-user-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New User</h2>
+                <button class="modal-close" id="close-user-modal">&times;</button>
+            </div>
+            <form id="add-user-form">
+                <div class="form-group">
+                    <label for="user-fullname">Full Name</label>
+                    <input type="text" id="user-fullname" required>
+                </div>
+                <div class="form-group">
+                    <label for="user-email">Email Address</label>
+                    <input type="email" id="user-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="user-password">Password</label>
+                    <input type="password" id="user-password" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="user-role">Role</label>
+                    <select id="user-role" required>
+                        <option value="">Select a role</option>
+                        <option value="admin">Administrator</option>
+                        <option value="librarian">Librarian</option>
+                        <option value="patron">Patron</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-user-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add User</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
